@@ -42,6 +42,9 @@
     <ClCompile Include="ovm.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="gen.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="text.h">
@@ -60,6 +63,9 @@
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="ovm.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="gen.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>

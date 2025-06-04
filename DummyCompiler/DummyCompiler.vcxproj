@@ -128,6 +128,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="error.c" />
+    <ClCompile Include="gen.c" />
     <ClCompile Include="location.c" />
     <ClCompile Include="location.h" />
     <ClCompile Include="o.c" />
@@ -139,6 +140,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="error.h" />
+    <ClInclude Include="gen.h" />
     <ClInclude Include="ovm.h" />
     <ClInclude Include="pars.h" />
     <ClInclude Include="scan.h" />
