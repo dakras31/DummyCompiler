@@ -4,7 +4,6 @@
 #include "text.h"
 #include "scan.h"
 #include "ovm.h"
-#include "scan.h"
 #include "gen.h"
 #include "location.h"
 #include "pars.h"
