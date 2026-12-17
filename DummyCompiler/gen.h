@@ -1,17 +1,9 @@
-#pragma once
-/* Генератор кода (gen.h) */
-#ifndef GEN
-#define GEN
-#include "table.h"
-extern int PC;
+#ifndef GEN_H
+#define GEN_H
+
 void InitGen(void);
-void Gen(int Cmd);
-void Fixup(int A);
-void GenAbs(void);
-void GenMin(void);
-void GenOdd(void);
-void GenConst(int C);
-void GenComp(tLex Op);
-void GenAddr(tObj* X);
-void AllocateVariables(void);
-#endif
+void GenFunctionHeader(const char* name);
+void GenReturn(int value);
+void LinkOutput(void);
+
+#endif /* GEN_H */

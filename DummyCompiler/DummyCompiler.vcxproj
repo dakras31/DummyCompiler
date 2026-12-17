@@ -104,6 +104,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <DisableSpecificWarnings>4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -132,7 +133,6 @@
     <ClCompile Include="location.c" />
     <ClCompile Include="location.h" />
     <ClCompile Include="o.c" />
-    <ClCompile Include="ovm.c" />
     <ClCompile Include="pars.c" />
     <ClCompile Include="scan.c" />
     <ClCompile Include="table.c" />
@@ -141,7 +141,6 @@
   <ItemGroup>
     <ClInclude Include="error.h" />
     <ClInclude Include="gen.h" />
-    <ClInclude Include="ovm.h" />
     <ClInclude Include="pars.h" />
     <ClInclude Include="scan.h" />
     <ClInclude Include="table.h" />

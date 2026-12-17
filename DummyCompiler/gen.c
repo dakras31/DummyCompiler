@@ -1,80 +1,70 @@
-/* Генератор кода (gen.c) */
-#include <limits.h>
+#include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include "scan.h"
-#include "table.h"
-#include "ovm.h"
-#include "error.h"
-int PC;
+#include "gen.h"
+
+static FILE* asm_file = NULL;
+
 void InitGen(void) {
-	PC = 0;
+    printf("[Gen] Создание промежуточного файла ассемблера: output.s\n");
+    asm_file = fopen("output.s", "w");
+    if (!asm_file) {
+        fprintf(stderr, "Ошибка: не удалось создать output.s\n");
+        exit(1);
+    }
+
+    // Переключаем синтаксис на Intel (привычный mov dst, src)
+    fprintf(asm_file, ".intel_syntax noprefix\n");
 }
-void Gen(int Cmd) {
-	M[PC++] = Cmd;
+
+void GenFunctionHeader(const char* name) {
+    // В macOS (условие __APPLE__) символы функций требуют подчеркивания _main
+#if defined(__APPLE__)
+    fprintf(asm_file, ".global _%s\n", name);
+    fprintf(asm_file, "_%s:\n", name);
+#else
+    fprintf(asm_file, ".global %s\n", name);
+    fprintf(asm_file, "%s:\n", name);
+#endif
+
+    // Стандартный пролог функции x86_64
+    fprintf(asm_file, "    push rbp\n");
+    fprintf(asm_file, "    mov rbp, rsp\n");
 }
-void Fixup(int A) {
-	while (A > 0) {
-		int temp = M[A - 2];
-		M[A - 2] = PC;
-		A = temp;
-	}
+
+void GenReturn(int value) {
+    // По соглашению вызовов x86_64 результат возвращается через регистр EAX/RAX
+    fprintf(asm_file, "    mov eax, %d\n", value);
+
+    // Эпилог функции и возврат управления
+    fprintf(asm_file, "    pop rbp\n");
+    fprintf(asm_file, "    ret\n");
 }
-void GenAbs(void) {
-	Gen(cmDup);
-	Gen(0);
-	Gen(PC + 3);
-	Gen(cmIfGE);
-	Gen(cmNeg);
-}
-void GenMin(void) {
-	Gen(INT_MAX);
-	Gen(cmNeg);
-	Gen(1);
-	Gen(cmSub);
-}
-void GenOdd(void) {
-	Gen(2);
-	Gen(cmMod);
-	Gen(0);
-	Gen(0); /* Адрес перехода вперед */
-	Gen(cmIfEQ);
-}
-void GenConst(int C) {
-	Gen(abs(C));
-	if (C < 0)
-		Gen(cmNeg);
-}
-void GenComp(tLex Lex) {
-	Gen(0); /* Адрес перехода вперед */
-	switch (Lex) {
-	case lexEQ: Gen(cmIfNE); break;
-	case lexNE: Gen(cmIfEQ); break;
-	case lexLE: Gen(cmIfGT); break;
-	case lexLT: Gen(cmIfGE); break;
-	case lexGE: Gen(cmIfLT); break;
-	case lexGT: Gen(cmIfLE); break;
-	}
-}
-void GenAddr(tObj* X) {
-	Gen(X->Val);/* В текущую ячейку адрес предыдущей+2 */
-	X->Val = PC + 1; /* Адрес+2 = PC+1 */
-}
-void AllocateVariables(void) {
-	char msg[80];
-	tObj* VRef; /* Ссылка на переменную в таблице имен */
-	VRef = FirstVar(); /* Найти первую переменную */
-	while (VRef != NULL) {
-		if (VRef->Val == 0) {
-			strcpy(msg, "Переменная ");
-			strcat(msg, VRef->Name);
-			strcat(msg, " не используется");
-			Warning(msg);
-		}
-		else {
-			Fixup(VRef->Val); /* Адресная привязка */
-			PC++;
-		}
-		VRef = NextVar(); /* Найти следующую переменную */
-	}
+
+void LinkOutput(void) {
+    if (asm_file) {
+        fclose(asm_file);
+        asm_file = NULL; // Защита от повторного закрытия
+    }
+
+    printf("[Gen] Вызов системного компилятора/линкера для ассемблирования...\n");
+
+    // Корректируем имя выходного файла в зависимости от ОС
+#if defined(_WIN32) || defined(_WIN64)
+    const char* cmd = "gcc output.s -o result.exe";
+    const char* exec_name = "result.exe";
+#else
+    const char* cmd = "gcc output.s -o result";
+    const char* exec_name = "result";
+#endif
+
+    // Запуск системного GCC
+    int ret = system(cmd);
+
+    if (ret == 0) {
+        printf("[Gen] Успех! Нативный исполняемый файл '%s' готов к запуску.\n", exec_name);
+        remove("output.s"); // Очищаем временный ассемблерный файл
+    }
+    else {
+        fprintf(stderr, "[Gen] Ошибка линковки системным компилятором. Код возврата: %d\n", ret);
+    }
 }

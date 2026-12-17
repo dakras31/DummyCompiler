@@ -1,6 +1,15 @@
 /* Текущая позиция в исходном тексте (location.c) */
 #include <stdlib.h>
-int Line = 0; /* Номер строки */
-int Pos = 0; /* Номер символа в строке */
-int LexPos = 0; /* Позиция начала лексемы */
-char* Path = NULL; /* Путь к файлу */
+#include "location.h"
+
+// ЕДИНСТВЕННОЕ место определения этих переменных в проекте!
+//int Line = 1;
+int Pos = 0;
+int LexPos = 0;
+char* Path = NULL;
+
+void InitLocation(void) {
+    Line = 1;
+    Pos = 0;
+    LexPos = 0;
+}

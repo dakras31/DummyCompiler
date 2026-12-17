@@ -39,9 +39,6 @@
     <ClCompile Include="table.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="ovm.c">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="gen.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
@@ -60,9 +57,6 @@
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="table.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="ovm.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="gen.h">

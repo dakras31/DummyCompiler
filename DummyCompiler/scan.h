@@ -1,27 +1,25 @@
-#pragma once
-/* Сканер (scan.h) */
-#ifndef SCAN
-#define SCAN
-#define NAMELEN 31 /* Наибольшая длина имени */
-typedef char tName[NAMELEN+1];
+#ifndef SCAN_H
+#define SCAN_H
+
+#include "location.h"
+
 typedef enum {
-lexNone, lexName, lexNum,
-lexMODULE, lexIMPORT, lexBEGIN, lexEND,
-lexCONST, lexVAR, lexWHILE, lexDO,
-lexIF, lexTHEN, lexELSIF, lexELSE,
-lexMult, lexDIV, lexMOD, lexPlus, lexMinus,
-lexEQ, lexNE, lexLT, lexLE, lexGT, lexGE,
-lexDot, lexComma, lexColon, lexSemi, lexAss,
-lexLPar, lexRPar,
-lexEOT
-485
+    lexNone, lexName, lexNum,
+    lexMODULE, lexIMPORT, lexBEGIN, lexEND,
+    lexCONST, lexVAR, lexWHILE, lexDO,
+    lexIF, lexTHEN, lexELSIF, lexELSE,
+    lexMult, lexDIV, lexMOD, lexPlus, lexMinus,
+    lexEQ, lexNE, lexLT, lexLE, lexGT, lexGE,
+    lexDot, lexComma, lexColon, lexSemi, lexAss,
+    lexLPar, lexRPar,
+    lexEOT
 } tLex;
-extern tLex Lex; /* Текущая лексема */
-extern char Name[]; /* Строковое значение имени */
-extern int Num; /* Значение числовых литералов */
-extern int LexPos; /* Позиция начала лексемы */
+
+extern tLex Lex;
+extern tName Name;
+extern int Num;
+
 void InitScan(void);
 void NextLex(void);
-void NextLex(void);
-void InitScan(void);
-#endif
+
+#endif /* SCAN_H */

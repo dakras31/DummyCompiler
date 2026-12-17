@@ -1,9 +1,14 @@
-#pragma once
-/* Текущая позиция в исходном тексте (location.h) */
-#ifndef LOCATION
-#define LOCATION
-extern int Line; /* Номер строки */
-extern int Pos; /* Номер символа в строке */
-extern int LexPos; /* Позиция начала лексемы */
-extern char* Path; /* Путь к файлу */
-#endif
+#ifndef LOCATION_H
+#define LOCATION_H
+
+#define NAMELEN 32
+typedef char tName[NAMELEN];
+
+extern int Line;
+extern int Pos;
+extern int LexPos;
+extern char* Path;
+
+void InitLocation(void);
+
+#endif /* LOCATION_H */
