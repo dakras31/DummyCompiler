@@ -9,7 +9,7 @@ int LexPos = 0;
 char* Path = NULL;
 
 void InitLocation(void) {
-    Line = 1;
+    //Line = 1; //Check text.c/.h
     Pos = 0;
     LexPos = 0;
 }

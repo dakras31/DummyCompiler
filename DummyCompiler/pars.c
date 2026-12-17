@@ -194,7 +194,7 @@ static void ParseFunction(void) {
     local_offset = 0;
 
     // Разбор списка параметров функции
-    tName param_names[8];
+    tName param_names[8] = { 0 };
     int param_count = 0;
     if (Lex != lexRPar) {
         while (1) {

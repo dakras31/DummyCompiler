@@ -10,7 +10,7 @@
 // ЗДЕСЬ БОЛЬШЕ НЕТ СТРОК Path, Message, LexPos, Ch, ResetError!
 // Все они теперь безопасно импортируются через заголовочные файлы.
 
-void Init(void) {
+static void Init(void) {
     ResetText();
     if (ResetError) {
         // Приведение типов const char* к char* для вашей функции Error
@@ -22,7 +22,7 @@ void Init(void) {
     InitGen();
 }
 
-void Done(void) {
+static void Done(void) {
     CloseText();
     LinkOutput();
 }
