@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build C Compiler (GCC)",
+            "type": "shell",
+            "command": "gcc",
+            "args": [
+                "-Wall",
+                "-Wextra",
+                "-std=c11",
+                "-g",
+                "${workspaceFolder}/o.c",
+                "${workspaceFolder}/pars.c",
+                "${workspaceFolder}/scan.c",
+                "${workspaceFolder}/gen.c",
+                "${workspaceFolder}/table.c",
+                "${workspaceFolder}/text.c",
+                "${workspaceFolder}/location.c",
+                "${workspaceFolder}/error.c",
+                "-o",
+                "${workspaceFolder}/compiler.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

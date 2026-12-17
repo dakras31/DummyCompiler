@@ -1,0 +1,22 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c11 -g
+
+SRCS = o.c pars.c scan.c gen.c table.c text.c location.c error.c
+OBJS = $(SRCS:.c=.o)
+TARGET = compiler.exe
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+run: $(TARGET)
+	./$(TARGET) test1.cpp
+
+clean:
+	rm -f $(OBJS) $(TARGET) output.s result.exe
+
+.PHONY: all run clean
