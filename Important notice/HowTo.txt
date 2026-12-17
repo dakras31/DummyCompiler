@@ -1,0 +1,7 @@
+Compiler example for test1:
+
+./compiler.exe test1.cpp
+
+Compiler will make an output.s, machinary call gcc output.s -o result.exe and compile result.exe. In case of running ./result.exe it shows:
+
+Test a + b = c : 1 + 2 = 3Test a + b = c : 1 + 2 = 3
